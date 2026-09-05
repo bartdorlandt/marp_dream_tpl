@@ -1,44 +1,10 @@
 ---
 marp: true
-theme: gaia
+theme: dream
 _class: lead
-paginate: true  # page numbers?
+paginate: false
 backgroundColor: #fff
 backgroundImage: url('template/dream_bg.png')
-style: |
-    .container {
-        display: flex;
-    }
-    .col{
-        flex: 1;
-        padding: 0.1em;
-    }
-    .col-35 {
-        flex: 0 0 35%;
-    }
-    .bottom-right {
-        position: absolute;
-        bottom: 60px;
-        right: 80px;
-    }
-    .logo-position {
-        position: absolute;
-        top: 20px;
-        right: 88px;
-    }
-    blockquote::before,
-    blockquote::after {
-        content: '';
-    }
-    blockquote {
-        font-style: italic;
-    }
-    .main-name {
-        position: absolute;
-        bottom: 16px;
-        right: 100px;
-        font-size: 0.9em;
-    }
 ---
 
 # Title

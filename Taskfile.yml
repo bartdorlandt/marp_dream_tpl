@@ -13,7 +13,7 @@ vars:
     --author 'Bart Dorlandt' --keywords '{{.KEYWORDS}}' --description '{{.DESCRIPTION}}'"
   FILES:
     sh: gfind -type f -maxdepth 1 -name "{{.BASE_NAME}}*.md" -printf "%P\n"
-  MAIN_OPTIONS: "--allow-local-files"
+  MAIN_OPTIONS: "--allow-local-files --theme-set dream.css"
   OUTPUT_DIR: "presentation"
 
 tasks:
@@ -49,8 +49,9 @@ tasks:
 
   present:
     desc: Present the presentation
+    aliases: [serve]
     vars:
       OPTIONS: "{{.MAIN_OPTIONS}}"
     cmds:
       - open http://localhost:8080/
-      - marp -s {{.OPTIONS}} .
+      - marp {{.OPTIONS}} -s .
