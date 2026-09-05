@@ -45,7 +45,7 @@ Provide the situation
 ## Bart Dorlandt
 
 - Freelance Network Automation Solution Architect
-- Lives by: __*There must be a better way*__
+- Lives by: ___There must be a better way___
 - Organizer of NLNAM
 - Co-organizer of PyUtrecht
 - Advisory board member of Network Automation Forum (NAF)
@@ -55,7 +55,7 @@ Provide the situation
 Hi, I'm Bart.
 I've been in networking all my career and I've been in automation half of my career.
 
-What you need to know about me: I live by the phrase "There must be a better way"
+People who know me, know I live by: "There must be a better way"
 
 -->
 ---

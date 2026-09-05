@@ -2,9 +2,9 @@
 
 @import 'gaia';
 
-/* :root {
+:root {
   --color-background: #fff;
-} */
+}
 
 .container {
     display: flex;
@@ -35,6 +35,12 @@ blockquote {
     bottom: 16px;
     right: 100px;
     font-size: 0.9em;
+}
+table {
+    font-size: 0.8em;
+}
+.small {
+    font-size: 0.8em;
 }
 
 /* Extend gaia's paginator with the total page count. Gaia already styles
