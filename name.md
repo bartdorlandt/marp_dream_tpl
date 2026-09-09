@@ -2,7 +2,8 @@
 marp: true
 theme: dream
 _class: lead
-paginate: false
+paginate: true
+_paginate: false
 backgroundColor: #fff
 backgroundImage: url('template/dream_bg.png')
 ---
