@@ -15,6 +15,7 @@ vars:
     sh: gfind -type f -maxdepth 1 -name "{{.BASE_NAME}}*.md" -printf "%P\n"
   MAIN_OPTIONS: "--allow-local-files --theme-set dream.css"
   OUTPUT_DIR: "presentation"
+  PORT: "18083"
 
 tasks:
   default: task -l --sort none
@@ -27,25 +28,63 @@ tasks:
     cmds:
       - mkdir -p {{.OUTPUT_DIR}}
 
+  select:file:
+    desc: Interactively pick a markdown file to export
+    internal: true
+    silent: true
+    cmds:
+      - |
+        set -e
+        if [ -n "{{.FILE}}" ]; then
+          if [ ! -f "{{.FILE}}" ]; then
+            echo "No such file: {{.FILE}}" >&2
+            exit 1
+          fi
+          printf '%s\n' "{{.FILE}}" > .task-selected-file
+          exit 0
+        fi
+        files=$(gfind . -maxdepth 1 -type f -name "*.md" ! -name "README.md" -printf "%P\n" | sort)
+        if [ -z "$files" ]; then
+          echo "No markdown files found (excluding README.md)" >&2
+          exit 1
+        fi
+        if command -v fzf >/dev/null 2>&1; then
+          selected=$(printf '%s\n' "$files" | fzf --height=40% --reverse --prompt="Export which file? ")
+        else
+          printf '%s\n' "$files" | nl -w2 -s') ' >&2
+          printf 'Export which file? [number] ' >&2
+          read -r n </dev/tty
+          selected=$(printf '%s\n' "$files" | sed -n "${n}p")
+        fi
+        if [ -z "$selected" ]; then
+          echo "Nothing selected" >&2
+          exit 1
+        fi
+        printf '%s\n' "$selected" > .task-selected-file
+
   export:pdf:
-    desc: Export the presentation to PDF
+    desc: Export a selected presentation to PDF (use FILE=x.md to skip the prompt)
     deps: [mkdir:presentation]
     vars:
       OPTIONS: "{{.MAIN_OPTIONS}} --pdf {{.METADATA}}"
     cmds:
-      - for:
-          var: FILES
-        cmd: marp {{.OPTIONS}} -o {{.OUTPUT_DIR}}/{{.ITEM | replace ".md" ".pdf"}} {{.ITEM}}
+      - task: select:file
+        vars: { FILE: "{{.FILE}}" }
+      - |
+        f=$(cat .task-selected-file); rm -f .task-selected-file
+        marp {{.OPTIONS}} -o "{{.OUTPUT_DIR}}/${f%.md}.pdf" "$f"
 
   export:pptx:
-    desc: Export the presentation to PPTX
+    desc: Export a selected presentation to PPTX (use FILE=x.md to skip the prompt)
     deps: [mkdir:presentation]
     vars:
       OPTIONS: "{{.MAIN_OPTIONS}} --pptx {{.METADATA}}"
     cmds:
-      - for:
-          var: FILES
-        cmd: marp {{.OPTIONS}} -o {{.OUTPUT_DIR}}/{{.ITEM | replace ".md" ".pptx"}} {{.ITEM}}
+      - task: select:file
+        vars: { FILE: "{{.FILE}}" }
+      - |
+        f=$(cat .task-selected-file); rm -f .task-selected-file
+        marp {{.OPTIONS}} -o "{{.OUTPUT_DIR}}/${f%.md}.pptx" "$f"
 
   present:
     desc: Present the presentation
@@ -53,5 +92,5 @@ tasks:
     vars:
       OPTIONS: "{{.MAIN_OPTIONS}}"
     cmds:
-      - open http://localhost:8080/
-      - marp {{.OPTIONS}} -s .
+      - open http://localhost:{{.PORT}}/
+      - PORT={{.PORT}} marp {{.OPTIONS}} -s .
